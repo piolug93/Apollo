@@ -13,7 +13,9 @@ Apollo has several commands to modify post-exploitation parameters when performi
 - [`ppid`](/agents/apollo/commands/ppid/)
 - [`blockdlls`](/agents/apollo/commands/blockdlls/)
 - [`get_injection_techniques`](/agents/apollo/commands/get_injection_techniques/)
+- [`load_injection_technique`](/agents/apollo/commands/load_injection_technique/)
 - [`set_injection_technique`](/agents/apollo/commands/set_injection_technique/)
+- [`unload_injection_technique_domain`](/agents/apollo/commands/unload_injection_technique_domain/)
 
 ### SpawnTo Commands
 
@@ -33,4 +35,4 @@ This prevents non-Microsoft signed DLLs from loading into your child processes. 
 
 ### Injection Technique Management
 
-Apollo has several post-exploitation tasks that leverage process injection. A full discussion of this can be found at the [injection documentation page](/agents/apollo/opsec/injection).
+Apollo has several post-exploitation tasks that leverage process injection. Operators can list, switch, dynamically load, and unload isolated injection technique packages. A full discussion of this can be found at the [injection documentation page](/agents/apollo/opsec/injection).

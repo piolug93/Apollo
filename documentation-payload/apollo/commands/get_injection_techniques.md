@@ -6,7 +6,7 @@ hidden = false
 +++
 
 ## Summary
-Retrieve a list of available injection techniques the agent can use.
+Retrieve a list of available injection techniques the agent can use, grouped by source AppDomain.
 
 ## Usage
 ```
@@ -14,11 +14,15 @@ get_injection_techniques
 ```
 
 ## Detailed Summary
-The `get_injection_techniques` command displays the various process injection techniques the agent is capable of using for post-exploitation jobs. You can see the current technique being used by an agent with the [`get_injection_techniques`](/agents/apollo/commands/get_injection_techniques/) command. The technique can also be changed using the [`set_injection_technique`](/agents/apollo/commands/set_injection_technique/) command.
+The `get_injection_techniques` command displays the process injection techniques the agent can use for post-exploitation jobs. The browser script groups techniques by their source AppDomain, highlights the current technique, and provides `set` buttons for switching techniques.
 
-You are encouraged to create your own injection technique and submit a new pull request!
+Techniques loaded into isolated AppDomains also show an `unload domain` action. Built-in techniques and techniques loaded into the default AppDomain cannot be unloaded without restarting the agent.
+
+Each technique has a stable ID in the format `domain_id:technique_name`. Use the `set` button or pass that ID to [`set_injection_technique`](/agents/apollo/commands/set_injection_technique/).
 
 ### Available techniques
+
+Apollo includes built-in techniques and can load additional custom techniques with [`load_injection_technique`](/agents/apollo/commands/load_injection_technique/).
 
 #### CreateRemoteThread
 "Classic" process injection technique that uses the `VirtualAllocEx`, `WriteProcessMemory` and `CreateRemoteThread` Windows APIs to execute shellcode in a specified process.

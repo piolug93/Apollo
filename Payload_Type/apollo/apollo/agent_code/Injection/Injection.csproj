@@ -9,6 +9,8 @@
     <Platforms>AnyCPU;x64;x86</Platforms>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Injection.Isolation\Injection.Isolation.csproj" />
+    <ProjectReference Include="..\Injection.Techniques\Injection.Techniques.csproj" />
     <ProjectReference Include="..\ApolloInterop\ApolloInterop.csproj" />
   </ItemGroup>
   <ItemGroup>

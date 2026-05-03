@@ -6,6 +6,7 @@ using PSKCryptography;
 using ApolloInterop.Serializers;
 using ApolloInterop.Classes.Api;
 using SimpleResolver;
+using System.Runtime.InteropServices;
 namespace Apollo.Api
 {
     public class Api : IApi
@@ -56,19 +57,40 @@ namespace Apollo.Api
             return result;
         }
 
+        public IntPtr GetLibraryAddress(Library library, string functionName, bool canLoadFromDisk = true, bool resolveForwards = true)
+        {
+            return _win32ApiResolver.GetLibraryAddress(library, functionName, canLoadFromDisk, resolveForwards);
+        }
+
+        public IntPtr GetLibraryAddress(Library library, short ordinal, bool canLoadFromDisk = true, bool resolveForwards = true)
+        {
+            return _win32ApiResolver.GetLibraryAddress(library, ordinal, canLoadFromDisk, resolveForwards);
+        }
+
+        public IntPtr GetLibraryAddress(Library library, string functionHash, long key, bool canLoadFromDisk = true, bool resolveForwards = true)
+        {
+            return _win32ApiResolver.GetLibraryAddress(library, functionHash, key, canLoadFromDisk, resolveForwards);
+        }
+
         public T GetLibraryFunction<T>(Library library, string functionName, bool canLoadFromDisk = true, bool resolveForwards = true) where T : Delegate
         {
-            return _win32ApiResolver.GetLibraryFunction<T>(library, functionName, canLoadFromDisk, resolveForwards);
+            return (T)Marshal.GetDelegateForFunctionPointer(
+                GetLibraryAddress(library, functionName, canLoadFromDisk, resolveForwards),
+                typeof(T));
         }
 
         public T GetLibraryFunction<T>(Library library, short ordinal, bool canLoadFromDisk = true, bool resolveForwards = true) where T : Delegate
         {
-            return _win32ApiResolver.GetLibraryFunction<T>(library, ordinal, canLoadFromDisk, resolveForwards);
+            return (T)Marshal.GetDelegateForFunctionPointer(
+                GetLibraryAddress(library, ordinal, canLoadFromDisk, resolveForwards),
+                typeof(T));
         }
 
         public T GetLibraryFunction<T>(Library library, string functionHash, long key, bool canLoadFromDisk = true, bool resolveForwards = true) where T : Delegate
         {
-            return _win32ApiResolver.GetLibraryFunction<T>(library, functionHash, key, canLoadFromDisk, resolveForwards);
+            return (T)Marshal.GetDelegateForFunctionPointer(
+                GetLibraryAddress(library, functionHash, key, canLoadFromDisk, resolveForwards),
+                typeof(T));
         }
     }
 }

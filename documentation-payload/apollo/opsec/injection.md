@@ -11,7 +11,11 @@ Apollo has abstracted process injection into its own project and has the followi
 - QueueUserAPC (early bird)
 - NtCreateThreadEx (via Syscalls)
 
-As an operator, sometimes one injection technique is more desirable than another. To facilitate this, the [`get_injection_techniques`](/agents/apollo/commands/get_injection_techniques) command will list all currently loaded injection techniques the agent knows about. Similarly, [`set_injection_technique`](/agents/apollo/commands/set_injection_technique) will update the currently used injection technique throughout all post-exploitation jobs.
+As an operator, sometimes one injection technique is more desirable than another. To facilitate this, the [`get_injection_techniques`](/agents/apollo/commands/get_injection_techniques) command lists currently loaded techniques grouped by their source AppDomain, and [`set_injection_technique`](/agents/apollo/commands/set_injection_technique) updates the technique used by post-exploitation jobs.
+
+Custom technique DLLs can be discovered or loaded with [`load_injection_technique`](/agents/apollo/commands/load_injection_technique). Isolated loading is enabled by default, so techniques from a package can be unloaded later with [`unload_injection_technique_domain`](/agents/apollo/commands/unload_injection_technique_domain). Apollo tracks package checksums so later loads from the same DLL can reuse the existing package AppDomain and avoid overwriting already loaded techniques.
+
+Custom techniques should be public classes under the `Injection.Techniques` namespace and derive from `InjectionTechnique`. The detailed implementation contract, constructor data, isolated AppDomain limitations, and guidance for passing extra data are documented on the [`load_injection_technique`](/agents/apollo/commands/load_injection_technique) command page.
 
 ## Commands Leveraging Injection
 

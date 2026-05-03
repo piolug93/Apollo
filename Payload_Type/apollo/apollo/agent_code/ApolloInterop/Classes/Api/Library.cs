@@ -1,5 +1,6 @@
 ﻿namespace ApolloInterop.Classes.Api
 {
+    [System.Serializable]
     public class Library
     {
         public string Value { get; private set; }

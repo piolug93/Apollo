@@ -44,7 +44,7 @@ execute_assembly | `execute_assembly -Assembly [assembly.exe] -Arguments [args]`
 execute_coff | `execute_coff -Coff [object.x64.o] -Function [go] -Timeout [30] [-Arguments [args]]`                             | Execute a object file (BOF) that's been registered with `register_file`
 execute_pe | `execute_pe -PE [binary.exe] -Arguments [args]`                                                                    | Execute a statically compiled executable that's been registered with `register_file`
 exit | `exit`                                                                                                                   | Task agent to exit.
-get_injection_techniques | `get_injection_techniques`                                                                           | Show currently registered injection techniques as well as the current technique.
+get_injection_techniques | `get_injection_techniques`                                                                           | Show registered injection techniques grouped by AppDomain as well as the current technique.
 getprivs | `getprivs`                                                                                                           | Enable as many privileges as possible for the current access token.
 ifconfig | `ifconfig`                                                                                                           | Get Network Adapters and Interfaces
 inject | `inject`                                                                                                               | Inject a new payload into a remote process.
@@ -55,6 +55,7 @@ keylog_inject | `keylog_inject -PID [pid]`                                      
 kill | `kill -PID [pid]`                                                                                                        | Attempt to kill the process specified by `[pid]`.
 link | `link`                                                                                                                   | Link to a P2P agent via SMB or TCP. Modal popup only.
 load | `load command1 command2 ...`                                                                                             | Load new commands into the agent.
+load_injection_technique | `load_injection_technique [dll]`                                                                  | Discover or load custom injection technique DLL packages.
 ls | `ls [-Path [path]]`                                                                                                        | List files and folders in `[path]`. Defaults to current working directory.
 make_token | `make_token`                                                                                                       | Impersonate a user using plaintext credentials. Modal popup.
 mimikatz | `mimikatz -Command [args]`                                                                                           | Execute Mimikatz with the specified arguments.
@@ -84,7 +85,7 @@ run | `run -Executable [binary.exe] -Arguments [args]`                          
 sc | `sc [-Query\|-Start\|-Stop\|-Create\|-Delete] [-Computer [computername] -DisplayName [display_name] -ServiceName [servicename] -BinPath [binpath]]` | .NET implementation of the Service Control Manager.
 screenshot_inject | `screenshot_inject -PID [pid] [-Interval [int] -Count [int]]`                                               | Get a screenshot of the desktop session associated with `PID` every `Interval` seconds for `Count` screenshots.
 screenshot | `screenshot`                                                                                                       | Get a screenshot of the current screen.
-set_injection_technique | `set_injection_technique [technique]`                                                                 | Set the injection technique used in post-ex jobs that require injection.
+set_injection_technique | `set_injection_technique [technique_id]`                                                              | Set the injection technique used in post-ex jobs that require injection.
 shell | `shell [command]`                                                                                                       | Run a shell command which will translate to a process being spawned with command line: `cmd.exe /S /c [command]`
 shinject | `shinject`                                                                                                           | Inject given shellcode into a specified pid. Modal popup only.
 sleep | `sleep [seconds]`                                                                                                       | Set the callback interval of the agent in seconds.
@@ -94,6 +95,7 @@ spawnto_x64 | `spawnto_x64 -Application [path] -Arguments [args]`               
 spawnto_x86 | `spawnto_x86 -Application [path] -Arguments [args]`                                                               | Sets the process used in jobs requiring sacrificial processes to the specified `[path]` with arguments `[args]`.
 steal_token | `steal_token [pid]`                                                                                               | Attempts to steal the process's primary token specified by `[pid]` and apply it to our own session.
 unlink | `unlink`                                                                                                               | Unlink a callback linked to via the `link` command. Modal popup only.
+unload_injection_technique_domain | `unload_injection_technique_domain [domain_id]`                                      | Unload an isolated AppDomain containing dynamically loaded injection techniques.
 upload | `upload`                                                                                                               | Upload a file to a remote path on the machine. Modal popup only.
 whoami | `whoami`                                                                                                               | Report access token for local and remote operations.
 
@@ -157,10 +159,13 @@ Apollo can cache files for expeditious task execution. In general, control flow 
 
 ### Dynamic Injection Techniques
 
-The agent can change what code injection technique is in use by post-exploitation jobs that require injection through a suite of injection commands. Currently, injection techniques that are supported:
+The agent can change what code injection technique is in use by post-exploitation jobs that require injection through a suite of injection commands. Techniques are listed by AppDomain, can be selected interactively, and custom DLL packages can be loaded into isolated AppDomains for later unload.
+
+Built-in injection techniques include:
 
 - CreateRemoteThread
 - QueueUserAPC (Early Bird)
+- NtCreateThreadEx
 
 ![injection](documentation-payload/apollo/commands/images/get_injection_techniques.png)
 

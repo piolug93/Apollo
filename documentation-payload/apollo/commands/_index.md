@@ -68,7 +68,9 @@ pre = "<b>2. </b>"
     * [spawnto_x64](/agents/apollo/commands/spawnto_x64/)
     * [spawnto_x86](/agents/apollo/commands/spawnto_x86/)
     * [get_injection_techniques](/agents/apollo/commands/get_injection_techniques/)
+    * [load_injection_technique](/agents/apollo/commands/load_injection_technique/)
     * [set_injection_technique](/agents/apollo/commands/set_injection_technique/)
+    * [unload_injection_technique_domain](/agents/apollo/commands/unload_injection_technique_domain/)
 - Session Management
     * [spawn](/agents/apollo/commands/spawn/)
     * [inject](/agents/apollo/commands/inject/)

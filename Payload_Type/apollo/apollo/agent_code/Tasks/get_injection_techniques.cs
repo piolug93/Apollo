@@ -9,22 +9,11 @@
 using ApolloInterop.Classes;
 using ApolloInterop.Interfaces;
 using ApolloInterop.Structs.MythicStructs;
-using System;
-using System.Collections.Generic;
-using System.Runtime.Serialization;
 
 namespace Tasks
 {
     public class get_injection_techniques : Tasking
     {
-        [DataContract]
-        internal struct InjectionTechniqueResult
-        {
-            [DataMember(Name = "name")]
-            public string Name;
-            [DataMember(Name = "is_current")]
-            public bool IsCurrent;
-        }
         public get_injection_techniques(IAgent agent, ApolloInterop.Structs.MythicStructs.MythicTask data) : base(agent, data)
         {
         }
@@ -33,20 +22,8 @@ namespace Tasks
         public override void Start()
         {
             MythicTaskResponse resp;
-            string[] techniques = _agent.GetInjectionManager().GetTechniques();
-            Type cur = _agent.GetInjectionManager().GetCurrentTechnique();
-            List<InjectionTechniqueResult> results = new List<InjectionTechniqueResult>();
-            foreach (string t in techniques)
-            {
-                results.Add(new InjectionTechniqueResult
-                {
-                    Name = t,
-                    IsCurrent = t == cur.Name
-                });
-            }
-
             resp = CreateTaskResponse(
-                _jsonSerializer.Serialize(results.ToArray()), true);
+                _jsonSerializer.Serialize(_agent.GetInjectionManager().GetTechniques()), true);
             // Your code here..
             // Then add response to queue
             _agent.GetTaskManager().AddTaskResponseToQueue(resp);
